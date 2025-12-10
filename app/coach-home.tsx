@@ -1,12 +1,10 @@
 import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-// Lista finta di clienti: in futuro verrà dal backend (database)
-// id = email del cliente → così coincide con il clientId usato nei log
 const MOCK_CLIENTS = [
-  { id: 'mario@example.com', name: 'Mario Rossi' },
-  { id: 'luca@example.com', name: 'Luca Bianchi' },
-  { id: 'coach@example.com', name: 'Me stesso (coach)' }, // il coach come cliente di se stesso
+  { id: '1', name: 'Mario Rossi' },
+  { id: '2', name: 'Luca Bianchi' },
+  { id: '3', name: 'Giulia Verdi' },
 ];
 
 export default function CoachHomeScreen() {
@@ -19,6 +17,14 @@ export default function CoachHomeScreen() {
         Qui vedrai l&apos;elenco dei tuoi clienti, le schede e gli insights.
       </Text>
 
+      {/* ✅ BOTTONE AGGIUNGI CLIENTE */}
+      <TouchableOpacity
+        style={styles.addClientButton}
+        onPress={() => router.push('/coach-add-client')}
+      >
+        <Text style={styles.addClientButtonText}>➕ Aggiungi cliente</Text>
+      </TouchableOpacity>
+
       <Text style={styles.sectionTitle}>I tuoi clienti</Text>
 
       <FlatList
@@ -30,22 +36,19 @@ export default function CoachHomeScreen() {
             style={styles.clientItem}
             onPress={() =>
               router.push({
-                pathname: '/coach-client-history',
-                params: { clientId: item.id },
+                pathname: '/coach-client',
+                params: { name: item.name },
               })
             }
           >
             <Text style={styles.clientName}>{item.name}</Text>
-            <Text style={styles.clientSubtitle}>
-              Tocca per vedere lo storico allenamenti
-            </Text>
+            <Text style={styles.clientSubtitle}>Tocca per vedere il dettaglio</Text>
           </TouchableOpacity>
         )}
       />
 
       <Text style={styles.hint}>
-        Per ora i clienti sono finti (mock). Più avanti li prenderemo dal database
-        e useremo l&apos;email reale del login come clientId.
+        Per ora i clienti sono finti (mock). Più avanti li prenderemo dal database.
       </Text>
     </View>
   );
@@ -69,6 +72,20 @@ const styles = StyleSheet.create({
     color: '#e5e7eb',
     marginBottom: 16,
   },
+
+  addClientButton: {
+    backgroundColor: '#3b82f6',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  addClientButtonText: {
+    color: '#f9fafb',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
